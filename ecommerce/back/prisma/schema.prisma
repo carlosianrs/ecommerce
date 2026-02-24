@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id_user Int @id @unique @default(autoincrement())
+  name String
+  email String @unique
+  username String @unique
+  password String
+  date_birth DateTime?
+  refresh_token String?
+  role_id Int
+  created_at DateTime @default(now())
+  updated_at DateTime? @updatedAt()
+  Phone Phone[]
+  Role Role @relation(fields: [role_id], references: [id_role])
+
+  @@map("user")
+}
+
+model Phone {
+  id_phone Int @id @unique @default(autoincrement())
+  type String
+  phone String
+  user_id Int
+  created_at DateTime @default(now())
+  updated_at DateTime? @updatedAt()
+  User User @relation(fields: [user_id], references: [id_user])
+
+  @@map("phone")
+}
+
+model Role {
+  id_role Int @id @unique @default(autoincrement())
+  name String
+  created_at DateTime @default(now())
+  updated_at DateTime? @updatedAt()
+  Users User[]
+  Permissions Permission[]
+
+  @@map("role")
+}
+
+model Permission {
+  id_permission Int @id @unique @default(autoincrement())
+  name String
+  create Boolean
+  read Boolean
+  update Boolean
+  delete Boolean
+  role_id Int
+  created_at DateTime @default(now())
+  updated_at DateTime? @updatedAt()
+  Role Role @relation(fields: [role_id], references: [id_role])
+
+  @@map("permission")
+}
