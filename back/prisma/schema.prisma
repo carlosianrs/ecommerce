@@ -1,0 +1,185 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id_user       Int       @id @default(autoincrement())
+  name          String
+  email         String    @unique
+  username      String    @unique
+  password      String
+  date_birth    DateTime?
+  refresh_token String?
+  role_id       Int
+  created_at    DateTime  @default(now())
+  updated_at    DateTime? @updatedAt
+
+  Phone Phone[]
+  Favorite Favorite[]
+
+  Role Role @relation("UserRole", fields: [role_id], references: [id_role])
+
+  RolesUpdated Role[] @relation("UpdatedBy")
+  PermissionsUpdated Permission[] @relation("UpdatedBy")
+  CategoriesCreated Category[] @relation("CreatedBy")
+  CategoriesUpdated Category[] @relation("UpdatedBy")
+  ProductsCreated Product[] @relation("CreatedBy")
+  ProductsUpdated Product[] @relation("UpdatedBy")
+  PhotosCreated Photo[] @relation("CreatedBy")
+  PhotosUpdated Photo[] @relation("UpdatedBy")
+  PricesCreated Price[] @relation("CreatedBy")
+  PricesUpdated Price[] @relation("UpdatedBy")
+
+  @@map("user")
+}
+
+model Phone {
+  id_phone   Int       @id @default(autoincrement())
+  type       String
+  phone      String
+  user_id    Int
+  created_at DateTime  @default(now())
+  updated_at DateTime? @updatedAt
+
+  User User @relation(fields: [user_id], references: [id_user])
+
+  @@map("phone")
+}
+
+model Role {
+  id_role         Int       @id @default(autoincrement())
+  name            String
+  user_updated_id Int?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime? @updatedAt
+
+  Permissions Permission[]
+
+  Users User[] @relation("UserRole")
+
+  UserUpdated User? @relation("UpdatedBy", fields: [user_updated_id], references: [id_user])
+
+  @@map("role")
+}
+
+model Permission {
+  id_permission   Int       @id @default(autoincrement())
+  name            String
+  create           Boolean
+  read             Boolean
+  update           Boolean
+  delete           Boolean
+  role_id          Int
+  user_updated_id  Int?
+  created_at       DateTime  @default(now())
+  updated_at       DateTime? @updatedAt
+
+  Role Role @relation(fields: [role_id], references: [id_role])
+
+  UserUpdated User? @relation("UpdatedBy", fields: [user_updated_id], references: [id_user])
+
+  @@map("permission")
+}
+
+model Category {
+  id_category     Int       @id @default(autoincrement())
+  name            String
+  description     String
+  category_parent_id Int?
+  user_created_id Int
+  user_updated_id Int?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime? @updatedAt
+
+  Products ProductCategory[]
+  Parent   Category?  @relation("CategoryHierarchy", fields: [category_parent_id], references: [id_category])
+  Children Category[] @relation("CategoryHierarchy")
+
+  UserCreated User  @relation("CreatedBy", fields: [user_created_id], references: [id_user])
+  UserUpdated User? @relation("UpdatedBy", fields: [user_updated_id], references: [id_user])
+
+  @@map("category")
+}
+
+model Product {
+  id_product      Int       @id @default(autoincrement())
+  name            String
+  description     String
+  user_created_id Int
+  user_updated_id Int?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime? @updatedAt
+
+  Prices   Price[]
+  Categories ProductCategory[]
+  Favorite Favorite[]
+
+  UserCreated User  @relation("CreatedBy", fields: [user_created_id], references: [id_user])
+  UserUpdated User? @relation("UpdatedBy", fields: [user_updated_id], references: [id_user])
+
+  @@map("product")
+}
+
+model ProductCategory {
+  product_id    Int
+  category_id   Int
+
+  Product Product @relation(fields: [product_id], references: [id_product], onDelete: Cascade)
+  Category Category @relation(fields: [category_id], references: [id_category], onDelete: Cascade)
+
+  @@unique([product_id, category_id])
+  @@map("product_category")
+}
+
+model Photo {
+  id_photo        Int       @id @default(autoincrement())
+  type            Int
+  entity_body     String
+  content         String
+  main            Boolean
+  user_created_id Int
+  user_updated_id Int?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime? @updatedAt
+
+  UserCreated User  @relation("CreatedBy", fields: [user_created_id], references: [id_user])
+  UserUpdated User? @relation("UpdatedBy", fields: [user_updated_id], references: [id_user])
+
+  @@map("photo")
+}
+
+model Price {
+  id_price        Int       @id @default(autoincrement())
+  type            String
+  active          Boolean
+  value           Int
+  product_id      Int
+  user_created_id Int
+  user_updated_id Int?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime? @updatedAt
+
+  Product Product @relation(fields: [product_id], references: [id_product])
+
+  UserCreated User  @relation("CreatedBy", fields: [user_created_id], references: [id_user])
+  UserUpdated User? @relation("UpdatedBy", fields: [user_updated_id], references: [id_user])
+
+  @@map("price")
+}
+
+model Favorite {
+  user_id Int
+  product_id Int
+  created_at DateTime @default(now())
+
+  User User @relation(fields: [user_id], references: [id_user])
+  Product Product @relation(fields: [product_id], references: [id_product])
+
+  @@id([user_id, product_id])
+  @@map("favorite")
+}
