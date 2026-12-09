@@ -17,3 +17,10 @@ export function formatCents(value: string | number) {
 export function parseCents(value: string) {
   return Number(value.replace(/\D/g, '')) || 0
 }
+
+export function formatMoney(value: number) {
+  return value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+}

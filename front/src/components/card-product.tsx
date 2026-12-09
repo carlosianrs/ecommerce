@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Button } from "./ui/button";
 import { Heart } from "lucide-react";
 import { PriceType } from "./card-product-horizontal";
+import { useAuth } from "@/contexts/auth-context";
 
 export type CardProductProps = {
   product: {
@@ -19,11 +20,14 @@ export type CardProductProps = {
       value: number,
     }[],
   };
-  isFavorite: boolean,
-  toggleFavorite: (id: number) => void;
+  isFavorite?: boolean,
+  toggleFavorite?: (id: number) => void;
+  onClick: () => void;
 }
 
-export function CardProduct({ product, isFavorite, toggleFavorite }: CardProductProps) {
+export function CardProduct({ product, isFavorite, toggleFavorite, onClick }: CardProductProps) {
+  const { requireAuth } = useAuth();
+
   const priceRegular = product.Prices.find(p => p.type == PriceType.REGULAR)?.value || 0
   const pricePromotional = product.Prices.find(p => p.type == PriceType.PROMOTIONAL)?.value
   
@@ -32,7 +36,8 @@ export function CardProduct({ product, isFavorite, toggleFavorite }: CardProduct
   return (
     <Card
       key={product.id_product}
-      className="w-40 min-w-40 gap-0 overflow-hidden rounded-md border-gray-200 p-0 transition-shadow hover:shadow-md sm:w-52 sm:min-w-52"
+      className="cursor-pointer w-40 min-w-40 gap-0 overflow-hidden rounded-md border-gray-200 p-0 transition-shadow hover:shadow-md sm:w-52 sm:min-w-52"
+      onClick={onClick}
     >
       <div className="relative m-1 h-28 overflow-hidden rounded-md">
         <Image
@@ -43,7 +48,7 @@ export function CardProduct({ product, isFavorite, toggleFavorite }: CardProduct
           className="object-cover transition-transform duration-300 hover:scale-105"
         />
         {discount > 0 && (
-          <span className="absolute right-0 top-0 rounded-bl-md bg-green-700 px-1.5 py-1 text-[9px] font-bold text-white">
+          <span className="absolute right-0 top-0 rounded-bl-md bg-secondary px-1.5 py-1 text-[9px] font-bold text-white">
             {Number(discount.toFixed(2))}%
           </span>
         )}
@@ -59,17 +64,22 @@ export function CardProduct({ product, isFavorite, toggleFavorite }: CardProduct
           {discount > 0 && (<p className="text-[12px] text-gray-400 line-through">
             R${priceRegular.toFixed(2).replace(".", ",")}
           </p>)}
-          <p className="text-sm font-bold text-green-700">
+          <p className="text-sm font-bold text-secondary">
             R${(pricePromotional || priceRegular)!.toFixed(2).replace(".", ",")}
           </p>
         </div>
-        <Button
-          onClick={() => toggleFavorite(product.id_product)}
-          aria-label="Adicionar aos favoritos"
-          className="size-7 rounded-sm bg-green-700 p-0 text-white hover:bg-green-800"
-        >
-          <Heart size={15} fill={isFavorite ? "white" : "none"} />
-        </Button>
+        {isFavorite === true || isFavorite === false && (
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              requireAuth(() => toggleFavorite && toggleFavorite(product.id_product))
+            }}
+            aria-label="Adicionar aos favoritos"
+            className="size-7 rounded-sm bg-secondary p-0 text-white"
+          >
+            <Heart size={15} fill={isFavorite ? "white" : "none"} />
+          </Button>
+        )}
       </div>
     </CardContent>
     </Card>

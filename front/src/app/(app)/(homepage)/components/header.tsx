@@ -2,9 +2,18 @@
 
 import { useState } from "react";
 import { Search, User, MapPin, ShoppingCart } from "lucide-react";
+import { useCart } from "@/contexts/cart-context";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/contexts/auth-context";
+import { useRouter } from "next/navigation";
 
 export function Header() {
   const [search, setSearch] = useState("");
+  const { totalItems, setIsOpenCart } = useCart();
+
+  const router = useRouter();
+  const { requireAuth, user } = useAuth();
 
   function handleSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,33 +50,45 @@ export function Header() {
             />
           </form>
 
-          <div className="flex shrink-0 items-center gap-3 text-white">
+          <div className="flex shrink-0 items-center gap-1 text-white">
 
-            <button className="flex items-center gap-2 transition hover:text-store">
-              <User size={19} strokeWidth={1.5} />
+            <Button
+              className="flex items-center gap-2 transition hover:text-store bg-transparent"
+              onClick={() => {
+                if (user?.id_user) router.push('/auth/sign-in')
+              }}
+            >
+              <User size={19} />
               <span className="hidden text-xs sm:block">
-                Entrar / Cadastrar
+                {user?.id_user ? user.name : "Entrar / Cadastrar"}
               </span>
-            </button>
+            </Button>
 
-            <div className="h-6 w-px bg-white/40" />
+            <Separator
+              orientation="vertical"
+              className="data-[orientation=vertical]:h-6 bg-white/40"
+            />
 
-            <button
+            <Button
               aria-label="Localização"
-              className="transition hover:text-store"
+              className="transition hover:text-store bg-transparent"
             >
-              <MapPin size={19} strokeWidth={1.5} />
-            </button>
+              <MapPin size={19} />
+            </Button>
 
-            <div className="h-6 w-px bg-white/40" />
+            <Separator
+              orientation="vertical"
+              className="data-[orientation=vertical]:h-6 bg-white/40"
+            />
 
-            <button
+            <Button
               aria-label="Carrinho de compras"
-              className="relative transition hover:text-store"
+              className="relative transition hover:text-store bg-transparent"
+              onClick={() => requireAuth(() => setIsOpenCart(true))}
             >
-              <ShoppingCart size={20} strokeWidth={1.5} />
-            </button>
-
+              <ShoppingCart size={20} />
+              <span className="text-xs -ml-1">({totalItems})</span>
+            </Button>
           </div>
         </div>
       </div>

@@ -32,7 +32,7 @@ export function CategoryNavigation() {
         {(categoriesMain.length > 0 || categoriesChildren.length > 0) ?
           <>
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex shrink-0 items-center gap-1 rounded-md bg-store/80 px-3 py-1.5 text-[11px] font-medium text-gray-700 transition hover:bg-store">
+              <DropdownMenuTrigger className="flex shrink-0 items-center gap-1 rounded-md bg-secondary px-3 py-1.5 text-[11px] font-medium text-white transition hover:bg-store">
                 Todas as categorias
                 <ChevronDown size={13} />
               </DropdownMenuTrigger>
@@ -48,7 +48,7 @@ export function CategoryNavigation() {
 
             {categoriesMain.map((category) => (
               <DropdownMenu key={category.name}>
-                <DropdownMenuTrigger className="flex shrink-0 items-center gap-2 rounded-md bg-store/20 px-3 py-1.5 text-[11px] font-medium text-gray-700 transition hover:bg-store/50">
+                <DropdownMenuTrigger className="flex shrink-0 items-center gap-2 rounded-md bg-secondary/10 px-3 py-1.5 text-[11px] font-medium text-gray-800 transition hover:bg-store/50">
                   {category.name}
                   <ChevronDown size={13} />
                 </DropdownMenuTrigger>

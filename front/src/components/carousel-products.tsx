@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CardProduct } from "@/components/card-product";
 import { Button } from "@/components/ui/button";
 import { Product } from "@/app/(app)/(homepage)/lib/session";
 import { CardProductHorizontal } from "./card-product-horizontal";
+import { useRouter } from "next/navigation";
 
 type CarouselProductsProps = {
   products: Product[];
@@ -18,6 +19,7 @@ export function CarouselProducts({ products, favorites, toggleFavorite, type = '
   const productsRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  const router = useRouter()
 
   function scrollProducts(direction: number) {
     productsRef.current?.scrollBy({
@@ -58,8 +60,8 @@ export function CarouselProducts({ products, favorites, toggleFavorite, type = '
         {products.map((product) => {
           const isFavorite = favorites.includes(product.id_product)
           return type == 'vertical'
-            ? <CardProduct key={product.id_product} product={product} isFavorite={isFavorite} toggleFavorite={toggleFavorite} />
-            : <CardProductHorizontal key={product.id_product} product={product} isFavorite={isFavorite} toggleFavorite={toggleFavorite} />
+            ? <CardProduct onClick={() => router.push(`/product/${product.id_product}`)} key={product.id_product} product={product} isFavorite={isFavorite} toggleFavorite={toggleFavorite} />
+            : <CardProductHorizontal onClick={() => router.push(`/product/${product.id_product}`)} key={product.id_product} product={product} isFavorite={isFavorite} toggleFavorite={toggleFavorite} />
         })}
       </div>
 

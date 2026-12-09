@@ -12,8 +12,8 @@ export async function login(values: z.infer<typeof SignInFormSchema>) {
   if (user.access_token) {
     const cookiesAuth = await cookies();
     cookiesAuth.set(serverConfig.TOKEN, user.access_token, {
-        expires: values.remember ? new Date(user.expires_in) : undefined,
-        path: '/',
+      expires: values.remember ? new Date(user.expires_in) : undefined,
+      path: '/',
     })
 
     return { status: user.status, message: null };

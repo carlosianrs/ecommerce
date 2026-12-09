@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Category } from "../lib/session";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
 type CategoriesCyrcleProps = {
-  categories: Category[]
+  categories: Category[];
 }
 
 export function CategoriesCyrcle({ categories }: CategoriesCyrcleProps) {
@@ -15,6 +16,7 @@ export function CategoriesCyrcle({ categories }: CategoriesCyrcleProps) {
             key={category.id_category}
             variant="ghost"
             className="flex h-auto min-w-16 shrink-0 flex-col p-0 hover:bg-transparent"
+            onClick={() => redirect(`/category/${category.name}`)}
           >
             <div
               className="relative size-14 overflow-hidden rounded-full border bg-gray-100 transition-all sm:size-20 border-transparent hover:border-store hover:scale-105"

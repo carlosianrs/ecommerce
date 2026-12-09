@@ -13,20 +13,7 @@ export default async function AuthLayout({ children }: Readonly<{ children: Reac
     <div className="relative flex min-h-svh items-center justify-center bg-muted">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.15),transparent_60%)]" />
 
-      <div className="relative flex w-full max-w-md flex-col gap-6 px-4 sm:px-0">
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex items-center gap-2 font-semibold text-lg">
-            <Image
-              src="/logo.png"
-              alt="Login"
-              className="h-7 w-7"
-              width={28}
-              height={28}
-            />
-            Controle Financeiro
-          </div>
-        </div>
-
+      <div className="relative flex w-full max-w-sm md:max-w-3xl flex-col gap-6 px-4 sm:px-0">
         {children}
       </div>
     </div>

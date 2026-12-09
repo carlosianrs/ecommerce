@@ -11,7 +11,7 @@ const interSans = Inter({
 export const metadata: Metadata = {
   title: "Ecommerce",
   description: "loja digital para realização de compras de forma online",
-  authors: [{ name: "Carlos Ian Rodrigues dos Santos", url: "https://carlosianrs.github.io/Portfolio/" }]
+  authors: [{ name: "Carlos Ian Rodrigues dos Santos", url: "https://www.linkedin.com/in/carlosian" }]
 };
 
 export default function RootLayout({

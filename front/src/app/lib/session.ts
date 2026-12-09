@@ -16,22 +16,27 @@ export async function deleteToken() {
   return cookiesAuth.delete(serverConfig.TOKEN)
 }
 
-export async function auth() {
-  const cookiesAuth = await cookies()
-  const token = cookiesAuth.get(serverConfig.TOKEN)?.value
+export async function getSession() {
+  const token = await getTokenAuthenticated();
 
-  if (!token) {
-    redirect('/auth/sign-in')
-  }
+  if (!token) return null;
 
   try {
     const user = await getUser()
     return user;
   } catch (err) {
-    console.log('Login', err)
+    return null;
+  }
+}
+
+export async function auth() {
+  const user = await getSession();
+
+  if (!user) {
+    redirect('/auth/sign-in');
   }
 
-  redirect('api/auth/sign-out')
+  return user;
 }
 
 export async function logout() {

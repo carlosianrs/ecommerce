@@ -15,8 +15,8 @@ export default function Home() {
   const [favorites, setFavorites] = useState<number[]>([]);
   const [savedFavorites, setSavedFavorites] = useState<number[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
-  const categories = useCategory();
 
+  const categories = useCategory();
   const isSyncing = useRef(false);
 
   function toggleFavorite(id: number) {
@@ -90,7 +90,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen w-full px-4 py-1 sm:px-6">
-
       <section className="grid grid-cols-1 md:grid-cols-[2fr_1fr]">
         <CarouselMain />
 
@@ -105,7 +104,7 @@ export default function Home() {
           <div className="mb-4 border-b">
             <h2 className="inline-block border-b-2 border-store pb-2 text-sm font-medium text-gray-800">
               Produtos em{" "}
-              <span className="font-bold text-store">alta</span>
+              <span className="font-bold italic text-secondary">alta</span>
             </h2>
           </div>
 
@@ -126,7 +125,7 @@ export default function Home() {
           <div className="mb-4 border-b">
             <h2 className="inline-block border-b-2 border-store pb-2 text-sm font-medium text-gray-800">
               Nossas{" "}
-              <span className="font-bold text-store">categorias</span>
+              <span className="font-bold italic text-secondary">categorias</span>
             </h2>
           </div>
 
@@ -141,7 +140,7 @@ export default function Home() {
           <div className="mb-4 border-b">
             <h2 className="inline-block border-b-2 border-store pb-2 text-sm font-medium text-gray-800">
               Conheça nossas{" "}
-              <span className="font-bold text-store">ofertas</span>
+              <span className="font-bold italic text-secondary">ofertas</span>
             </h2>
           </div>
 
@@ -161,13 +160,17 @@ export default function Home() {
           <div className="mb-4 border-b">
             <h2 className="inline-block border-b-2 border-store pb-2 text-sm font-medium text-gray-800">
               Adicionado aos{" "}
-              <span className="font-bold text-store">favoritos</span>
+              <span className="font-bold italic text-secondary">favoritos</span>
             </h2>
           </div>
 
           <div className="relative">
             <div className="relative">
-              <CarouselProducts products={products.favorites} favorites={favorites} toggleFavorite={toggleFavorite} />
+              <CarouselProducts
+                products={products.favorites}
+                favorites={favorites}
+                toggleFavorite={toggleFavorite}
+              />
             </div>
           </div>
         </section>
@@ -178,7 +181,7 @@ export default function Home() {
           <div className="mb-4 border-b">
             <h2 className="inline-block border-b-2 border-store pb-2 text-sm font-medium text-gray-800">
               Conheça os novos{" "}
-              <span className="font-bold text-store">produtos</span>
+              <span className="font-bold italic text-secondary">produtos</span>
             </h2>
           </div>
 
