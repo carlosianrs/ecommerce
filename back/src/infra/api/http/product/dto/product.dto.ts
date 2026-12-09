@@ -3,6 +3,7 @@ import {
   ArrayMinSize,
   ArrayUnique,
   IsArray,
+  IsBoolean,
   IsDate,
   IsEnum,
   IsInt,
@@ -17,6 +18,23 @@ import {
 export enum PriceType {
   REGULAR = 'regular',
   PROMOTIONAL = 'promotional',
+}
+
+export enum ProductSection {
+  FAVORITES = 'favorites',
+  TRENDING = 'trending',
+  OFFER = 'offer',
+  RECENTS = 'recents',
+}
+
+export class FindProductsHome {
+  @IsOptional()
+  @Transform(({ value }) => 
+    typeof value === 'string' ? value.split(',') : value
+  )
+  @IsArray()
+  @IsEnum(ProductSection, { each: true })
+  sections?: ProductSection[];
 }
 
 export class GetProduct {

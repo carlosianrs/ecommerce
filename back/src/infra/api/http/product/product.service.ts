@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
-import { CreatePrice, CreateProduct, GetProduct, PriceType } from "./dto/product.dto";
+import { CreatePrice, CreateProduct, FindProductsHome, GetProduct, PriceType, ProductSection } from "./dto/product.dto";
 import { ProductRepository } from "src/infra/database/repositories/product.repository";
 import { PriceRepository } from "src/infra/database/repositories/price.repository";
 
@@ -14,51 +14,69 @@ export class ProductService {
     return await this.productRepository.findMany(params, id_user);
   }
 
-  async findHome(id_user?: number) {
-    const [favorites, recents, trending, offer] = await Promise.all([
-      id_user ? this.productRepository.findProducts({
-        where: {
-          Favorite: {
-            some: {
-              user_id: id_user
-            }
-          }
-        },
-        take: 10,
-        orderBy: { updated_at: 'desc' }
-      }, id_user) : [],
+  async findHome(params: FindProductsHome, id_user?: number) {
+    const sections: ProductSection[] = params.sections ?? Object.values(ProductSection);
 
-      this.productRepository.findProducts({
-        orderBy: { created_at: 'desc' },
-        take: 10
-      }, id_user),
+    const queries = {
+      [ProductSection.FAVORITES]: () =>
+        id_user
+        ? this.productRepository.findProducts({
+          where: {
+            Favorite: {
+              some: {
+                user_id: id_user
+              }
+            }
+          },
+          take: 10,
+          orderBy: { updated_at: 'desc' }
+        }, id_user) : Promise.resolve([]),
+
+      [ProductSection.RECENTS]: () =>
+        this.productRepository.findProducts({
+          orderBy: { created_at: 'desc' },
+          take: 10
+        }, id_user),
       
-      this.productRepository.findProducts({
-        where: {
-          Favorite: { some: {} }
-        },
-        orderBy: {
-          Favorite: { _count: 'desc' }
-        },
-        take: 10
-      }, id_user),
-
-      this.productRepository.findProducts({
-        where: {
-          Prices: {
-            some: {
-              active: true,
-              type: PriceType.PROMOTIONAL
+      [ProductSection.TRENDING]: () =>
+        this.productRepository.findProducts({
+          where: {
+            Favorite: { some: {} }
+          },
+          orderBy: {
+            Favorite: { _count: 'desc' }
+          },
+          take: 10
+        }, id_user),
+      
+      [ProductSection.OFFER]: () =>
+        this.productRepository.findProducts({
+          where: {
+            Prices: {
+              some: {
+                active: true,
+                type: PriceType.PROMOTIONAL
+              }
             }
-          }
-        },
-        take: 10,
-        orderBy: { updated_at: 'desc' }
-      }, id_user)
-    ])
+          },
+          take: 10,
+          orderBy: { updated_at: 'desc' }
+        }, id_user)
+    }
+
+    const results = await Promise.all(
+      [...new Set(sections)].map(async section => [
+        section,
+        await queries[section](),
+      ])
+    )
 
     return {
-      favorites, recents, trending, offer
+      favorites: [],
+      recents: [],
+      trending: [],
+      offer: [],
+      ...Object.fromEntries(results),
     }
   }
 

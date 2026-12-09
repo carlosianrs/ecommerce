@@ -110,6 +110,8 @@ model Product {
   id_product      Int       @id @default(autoincrement())
   name            String
   description     String
+  unit            String
+  multiple        Int
   user_created_id Int
   user_updated_id Int?
   created_at      DateTime  @default(now())

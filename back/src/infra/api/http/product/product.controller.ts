@@ -1,6 +1,6 @@
 import { BadRequestException, Body, Controller, Get, Param, Post, Put, Query, UseGuards } from "@nestjs/common";
 import { ProductService } from "./product.service";
-import { CreateProduct, GetProduct } from "./dto/product.dto";
+import { CreateProduct, GetProduct, FindProductsHome } from "./dto/product.dto";
 import { AtGuard } from "src/common/guards/at.guard";
 import { GetCurrentUser } from "src/common/decorators/getUser.decorator";
 
@@ -16,8 +16,8 @@ export class ProductController {
   }
 
   @Get('/home')
-  async findHome(@GetCurrentUser('id_user') id_user: number) {
-    return await this.productService.findHome(id_user);
+  async findHome(@Query() params: FindProductsHome, @GetCurrentUser('id_user') id_user: number) {
+    return await this.productService.findHome(params, id_user);
   }
 
   @Get('/:id_product')

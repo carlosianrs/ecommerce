@@ -20,6 +20,8 @@ export async function seedPermission(prisma: PrismaClient) {
     { id_permission: 16, name: 'favorite', create: true, read: true, update: true, delete: true, role_id: 1 },
     { id_permission: 17, name: 'favorite', create: true, read: true, update: true, delete: true, role_id: 2 },
     { id_permission: 18, name: 'favorite', create: false, read: false, update: false, delete: false, role_id: 3 },
+    { id_permission: 19, name: 'auth', create: true, read: true, update: true, delete: false, role_id: 1 },
+    { id_permission: 20, name: 'auth', create: true, read: true, update: true, delete: false, role_id: 2 },
   ]
 
   for (const { id_permission, ...data } of _data) {
